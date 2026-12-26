@@ -31,11 +31,11 @@ function payload(){
 function show(html){app.innerHTML=html;window.scrollTo(0,0);}
 
 function broken(){
-  show('<div class="card center"><div class="big">🤔</div><h1>اللينك ناقص</h1><p class="sub">اللينك ده مش فيه اختبار. اطلب من صاحبك يبعته تاني.</p><a class="btn primary" href="index.html" style="text-decoration:none">اختبار الشلة</a></div>');
+  show('<div class="center"><h1>اللينك ناقص</h1><p class="sub">اللينك ده مش فيه اختبار. اطلب من صاحبك يبعته تاني.</p><a class="btn" href="index.html" style="text-decoration:none">اختبار الشلة</a></div>');
 }
 
 function intro(){
-  show('<div class="card center"><h1>اختبار من '+esc(data.name)+'</h1><p class="sub">'+data.qs.length+' أسئلة قصيرة، وفي الآخر ابعت إجاباتك لـ'+esc(data.name)+'.</p><button class="btn primary" id="go">يلا نبدأ</button></div>');
+  show('<div class="center"><h1>اختبار من '+esc(data.name)+'</h1><p class="sub">'+data.qs.length+' أسئلة قصيرة، وفي الآخر ابعت إجاباتك لـ'+esc(data.name)+'.</p><button class="btn" id="go">يلا نبدأ</button></div>');
   document.getElementById("go").addEventListener("click",function(){idx=0;picks=[];ask();});
 }
 
@@ -61,8 +61,8 @@ async function done(){
   var code=await enc(text);
   var dir=location.href.replace(/[^\/]*$/,"").split("#")[0];
   var link=dir+"see.html#a="+code;
-  show('<div class="card center"><div class="big">🎉</div><h1>خلصت</h1><p class="sub">ابعت إجاباتك لـ'+esc(data.name)+'، وهو هيشوفها سؤال سؤال.</p>'+
-    '<button class="btn primary" id="send">ابعت إجاباتك لـ'+esc(data.name)+'</button>'+
+  show('<div class="center"><h1>خلصت</h1><p class="sub">ابعت إجاباتك لـ'+esc(data.name)+'، وهو هيشوفها سؤال سؤال.</p>'+
+    '<button class="btn" id="send">ابعت إجاباتك لـ'+esc(data.name)+'</button>'+
     '<p class="hint">هيوصله لينك فيه إجاباتك، مش رسالة طويلة.</p></div>');
   document.getElementById("send").addEventListener("click",function(){
     window.open("https://wa.me/?text="+encodeURIComponent(link),"_blank");
