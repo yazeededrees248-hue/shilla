@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141326">
+<title>انت مين في الشلة؟</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(120% 90% at 50% 0%,#2b2354 0%,#141326 55%,#0c0b16 100%);color:#f4f2ff;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;line-height:1.65;display:flex;align-items:center;justify-content:center;padding:18px 16px 28px}
+#app{width:100%;max-width:440px}
+.screen{display:none}
+.screen.show{display:block;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:22px;padding:24px 18px}
+.center{text-align:center}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);opacity:.9}
+h1{font-size:29px;line-height:1.3;margin:14px 0 10px;font-weight:800}
+h2{font-size:20px;line-height:1.5;margin:6px 0 18px;font-weight:700}
+.sub{font-size:16px;opacity:.82;margin:0 0 22px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px 16px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;transition:transform .12s ease,background .12s ease}
+.btn:active{transform:scale(.985)}
+.primary{background:linear-gradient(135deg,#7b5cff,#ff5fa2);color:#fff;margin-top:8px}
+.ghost{background:transparent;color:#cfc9ff;border:1px solid rgba(255,255,255,.16);margin-top:10px}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7b5cff,#ff5fa2);transition:width .3s ease}
+.count{font-size:13.5px;opacity:.65;margin-bottom:6px}
+.answer{display:block;width:100%;text-align:right;font-family:inherit;font-size:16.5px;font-weight:600;line-height:1.55;color:#f4f2ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:background .12s ease,transform .12s ease}
+.answer:active{background:rgba(255,255,255,.2);transform:scale(.985)}
+.emoji{font-size:60px;line-height:1.1;margin:10px 0 4px}
+.rtitle{font-size:26px;font-weight:800;margin-bottom:8px}
+.rdesc{font-size:16px;opacity:.9;margin:0 0 8px}
+.also{font-size:14px;opacity:.7;margin:0 0 6px}
+</style>
+</head>
+<body>
+<main id="app">
+
+<section class="screen show" id="scr-intro">
+  <div class="card center">
+    <div class="pill">اختبار الشلة</div>
+    <h1>انت مين في الشلة؟</h1>
+    <p class="sub">٧ أسئلة صغيرة، وهتعرف مكانك بين صحابك بالظبط.</p>
+    <button class="btn primary" id="btn-start">يلا نبدأ</button>
+  </div>
+</section>
+
+<section class="screen" id="scr-quiz">
+  <div class="card">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count" id="count"></div>
+    <h2 id="qtext"></h2>
+    <div id="answers"></div>
+  </div>
+</section>
+
+<section class="screen" id="scr-friend">
+  <div class="card center">
+    <div class="pill">واحد من صحابك عمل الاختبار وطلع</div>
+    <div class="emoji" id="friend-emoji"></div>
+    <div class="rtitle" id="friend-title"></div>
+    <p class="rdesc" id="friend-desc"></p>
+    <button class="btn primary" id="btn-friend-start">وانت مين؟ اعمل الاختبار</button>
+  </div>
+</section>
+
+<section class="screen" id="scr-result">
+  <div class="card center">
+    <div class="pill">نتيجتك</div>
+    <div class="emoji" id="res-emoji"></div>
+    <div class="rtitle" id="res-title"></div>
+    <p class="rdesc" id="res-desc"></p>
+    <p class="also" id="res-also"></p>
+    <button class="btn primary" id="btn-share">ابعت نتيجتك لصاحبك</button>
+    <button class="btn ghost" id="btn-again">أعيد الاختبار</button>
+  </div>
+</section>
+
+</main>
+<script>
+var RESULTS=[
+{emoji:"🛠️",title:"اللي بيحل",desc:"لو حاجة بايظة، الكل بيبصلك. بتلاقي الحل قبل ما حد يطلب، وبتعمل ده من غير كلام كتير. الشلة من غيرك بتقعد تستنى."},
+{emoji:"😂",title:"الضحكة",desc:"انت اللي بتخلي الجو يخف في أي وقت. جملة واحدة منك بترجع الكل يضحك، حتى لو الدنيا زفت. وده مش هزار، ده موهبة."},
+{emoji:"🤍",title:"السند",desc:"الناس بتحكي معاك بجد. بتسمع أكتر ما بتتكلم، وبتحس باللي قدامك قبل ما يقول. اللي يعرفك بيعتبر نفسه محظوظ."},
+{emoji:"🕶️",title:"الغامض",desc:"مبتحبش تتكلم كتير، بس لما بتتكلم الناس بتسمع. في حاجات كتير محدش يعرفها عنك، وده اللي بيخلي الناس عايزة تعرفك أكتر."},
+{emoji:"🔥",title:"اللي بيولّع",desc:"انت اللي بيبدأ الحكاية. مش بتستنى حد يقول يلا، انت بتقولها وتمشي والناس بتيجي وراك."},
+{emoji:"🧠",title:"اللي بيخطط",desc:"بتفكر قبل ما تعمل. عندك خطة لكل حاجة، وحتى لما الأيام تلخبط، بترجع تظبطها وتكمل."}
+];
+var QUESTIONS=[
+{q:"صحيت متأخر عن الميعاد. أول حاجة بتعملها إيه؟",a:[
+{t:"بجري وأنا بلبس في الطريق، وأوصل وأنا لسه مش عارف أنا فين",r:4},
+{t:"بعتلهم «جاي في الطريق» وأنا لسه في السرير",r:4},
+{t:"بحسب الوقت وأسرع طريق، وأوصل أقرب ميعاد ممكن",r:5},
+{t:"بقولهم الحقيقة من الأول وأعتذر بجد",r:2}]},
+{q:"صاحبك بيقولك «أنا زهقان ومش عارف أعمل إيه».",a:[
+{t:"بقوله تعالى نخرج حالًا، وأنا بظبط كل حاجة",r:0},
+{t:"بقعد أسمعه لحد ما يبقى أحسن، من غير ما أقول حاجة",r:2},
+{t:"ببعتله فيديوهات تضحك لحد ما ينسى هو زهقان ليه",r:1},
+{t:"بقوله تعالى نعمل حاجة ملهاش لازمة",r:4}]},
+{q:"لما الجروب بيسكت، انت بتبقى...",a:[
+{t:"اللي بيرمي كومنت يفتح الكلام تاني",r:4},
+{t:"اللي بيبعت الفيديو اللي بيضحك الكل",r:1},
+{t:"اللي بيقرا وساكت، وبعدين يرد مرة واحدة تظبط",r:3},
+{t:"اللي بيسأل «احنا كنا بنعمل إيه أصلًا؟» ويرجع يظبط الخطة",r:5}]},
+{q:"حصلت مشكلة قبل الخروجة بساعة.",a:[
+{t:"بحل المشكلة وأنا ماشي، والكل بيسألني «عملت إيه؟»",r:0},
+{t:"بهزر لحد ما الكل يهدى ويحس إن الموضوع بسيط",r:1},
+{t:"بقعد مع اللي زعلان لوحده لحد ما يرجع معانا",r:2},
+{t:"ببعد شوية لحد ما الدنيا تهدى، وبعدين أرجع عادي",r:3}]},
+{q:"واحد في الشلة قال حاجة ضايقتك.",a:[
+{t:"بقوله على طول وبصراحة، وخلصنا",r:0},
+{t:"بهزرها وألفها نكتة، وهو بياخد باله",r:1},
+{t:"بسمع وبقول «معلش» وأنا مضايق، وبعدين أعديها",r:2},
+{t:"مبقولش حاجة وببعد شوية، وهو بيحس لوحده",r:3}]},
+{q:"الحصة اللي مش فاهمها.",a:[
+{t:"بقعد أشرحها لحد تاني لحد ما أفهمها",r:0},
+{t:"بقعد مع صاحبي اللي فاهم ويشرحلي بالراحة",r:2},
+{t:"بقعد أرسم وأنا ساكت",r:3},
+{t:"عندي مذكرة وخطط من أول السنة",r:5}]},
+{q:"الشلة قررت تعمل رحلة.",a:[
+{t:"ببدأ أنا الفكرة وأخلي الكل يوافق",r:4},
+{t:"بحجز وبقسم الفلوس وبكتب كل حاجة",r:5},
+{t:"بجهز الأغاني والهزار والمواقف اللي هتتحكي بعدين",r:1},
+{t:"بحب أفضل مرتاح، وأنا معاكم بس على طريقتي",r:3}]}
+];
+var screenEls={intro:document.getElementById("scr-intro"),quiz:document.getElementById("scr-quiz"),friend:document.getElementById("scr-friend"),result:document.getElementById("scr-result")};
+var barEl=document.getElementById("bar"),countEl=document.getElementById("count"),qtextEl=document.getElementById("qtext"),answersEl=document.getElementById("answers");
+var idx=0,scores=[0,0,0,0,0,0];
+function show(name){for(var k in screenEls){screenEls[k].className="screen"+(k===name?" show":"")}window.scrollTo(0,0)}
+function renderQuestion(){
+var q=QUESTIONS[idx];
+barEl.style.width=Math.round(((idx+1)/QUESTIONS.length)*100)+"%";
+countEl.textContent="سؤال "+(idx+1)+" من "+QUESTIONS.length;
+qtextEl.textContent=q.q;
+answersEl.innerHTML="";
+q.a.forEach(function(a){
+var b=document.createElement("button");
+b.type="button";b.className="answer";b.textContent=a.t;
+b.addEventListener("click",function(){pick(a.r)});
+answersEl.appendChild(b);
+});
+}
+function pick(r){
+scores[r]++;
+idx++;
+if(idx<QUESTIONS.length){renderQuestion()}else{finish()}
+}
+function best(){
+var order=scores.map(function(s,i){return {s:s,i:i}}).sort(function(a,b){return b.s-a.s});
+return order;
+}
+function finish(){
+var o=best();
+var win=RESULTS[o[0].i],second=RESULTS[o[1].i];
+document.getElementById("res-emoji").textContent=win.emoji;
+document.getElementById("res-title").textContent=win.title;
+document.getElementById("res-desc").textContent=win.desc;
+document.getElementById("res-also").textContent=(o[1].s>0?"وفي جواك كمان شوية من: "+second.title+" "+second.emoji:"");
+document.getElementById("btn-share").onclick=function(){share(win,o[0].i)};
+show("result");
+}
+function share(res,id){
+var base=location.href.split("#")[0].split("?")[0];
+var link=base+"?r="+id;
+var text="انت مين في الشلة؟ نتيجتي: "+res.title+" "+res.emoji+"\nوانت مين؟ "+link;
+if(navigator.share){navigator.share({text:text}).catch(function(){window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")})}
+else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")}
+}
+function reset(){
+idx=0;scores=[0,0,0,0,0,0];renderQuestion();show("quiz");
+}
+document.getElementById("btn-start").addEventListener("click",reset);
+document.getElementById("btn-friend-start").addEventListener("click",function(){
+if(history.replaceState){history.replaceState(null,"",location.href.split("?")[0])}
+reset();
+});
+document.getElementById("btn-again").addEventListener("click",reset);
+(function init(){
+var m=location.search.match(/[?&]r=(\d)/);
+if(m){
+var id=parseInt(m[1],10);
+if(id>=0&&id<RESULTS.length){
+var res=RESULTS[id];
+document.getElementById("friend-emoji").textContent=res.emoji;
+document.getElementById("friend-title").textContent=res.title;
+document.getElementById("friend-desc").textContent=res.desc;
+show("friend");
+return;
+}
+}
+show("intro");
+})();
+</script>
+</body>
+</html>
