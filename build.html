@@ -23,10 +23,10 @@
 
 <div id="list"></div>
 
-<button class="btn ghost" id="add">+ سؤال جديد</button>
+<button class="btn plain" id="add">+ سؤال جديد</button>
 <p class="hint" id="cnt"></p>
 <p class="err" id="err"></p>
-<button class="btn primary" id="make">اعمل اللينك</button>
+<button class="btn" id="make">اعمل اللينك</button>
 <div id="out"></div>
 </div>
 
@@ -130,7 +130,7 @@ function show(link,name,n){
   copy.textContent="انسخ اللينك";
   copy.addEventListener("click",function(){
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(link).then(function(){copy.textContent="اتنسخ ✓";},function(){copy.textContent="حدده وانسخه";});
+      navigator.clipboard.writeText(link).then(function(){copy.textContent="اتنسخ";},function(){copy.textContent="حدده وانسخه";});
     }else{
       var r=document.createRange();
       r.selectNodeContents(box);
