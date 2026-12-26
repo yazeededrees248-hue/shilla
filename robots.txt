@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://yazeededrees248-hue.github.io/shilla/sitemap.xml
