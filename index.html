@@ -168,7 +168,7 @@ show("result");
 function share(res,id){
 var base=location.href.split("#")[0].split("?")[0];
 var link=base+"?r="+id;
-var text="انت مين في الشلة؟ نتيجتي: "+res.title+" "+res.emoji+"\nوانت مين؟ "+link;
+var text="انت مين في الشلة؟ نتيجتي: "+res.title+"\nوانت مين؟ "+link;
 if(navigator.share){navigator.share({text:text}).catch(function(){window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")})}
 else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")}
 }
