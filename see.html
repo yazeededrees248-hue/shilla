@@ -30,7 +30,7 @@ function esc(s){
 }
 
 function broken(msg){
-  app.innerHTML='<div class="card center"><div class="big">🤔</div><h1>اللينك ناقص</h1><p class="sub">'+esc(msg)+'</p><a class="btn primary" href="build.html" style="text-decoration:none">اعمل اختبارك</a></div>';
+  app.innerHTML='<div class="center"><h1>اللينك ناقص</h1><p class="sub">'+esc(msg)+'</p><a class="btn" href="build.html" style="text-decoration:none">اعمل اختبارك</a></div>';
 }
 
 (async function(){
@@ -52,7 +52,7 @@ function broken(msg){
     });
     html+='</div>';
   });
-  html+='<a class="btn ghost" href="build.html" style="text-decoration:none;text-align:center">اعمل اختبارك انت كمان</a>';
+  html+='<a class="btn plain" href="build.html" style="text-decoration:none;text-align:center">اعمل اختبارك انت كمان</a>';
   app.innerHTML=html;
   window.scrollTo(0,0);
 })();
