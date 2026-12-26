@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141326">
+<title>إجابات على اختبارك</title>
+<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="qz.css">
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="index.html">‹ اختبار الشلة</a><span></span></div>
+<div id="app"></div>
+</div>
+
+<script src="qz.js"></script>
+<script>
+var app=document.getElementById("app");
+
+function payload(){
+  var h=location.hash.replace(/^#/,"");
+  var i=h.indexOf("=");
+  if(i<0) return "";
+  return h.slice(i+1);
+}
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function broken(msg){
+  app.innerHTML='<div class="card center"><div class="big">🤔</div><h1>اللينك ناقص</h1><p class="sub">'+esc(msg)+'</p><a class="btn primary" href="build.html" style="text-decoration:none">اعمل اختبارك</a></div>';
+}
+
+(async function(){
+  var code=payload();
+  if(!code){broken("اللينك ده مش فيه إجابات.");return;}
+  var text="";
+  try{text=await dec(code);}catch(e){broken("اللينك مش مقروء، اطلب من صاحبك يبعته تاني.");return;}
+  var data=parseQuiz(text);
+  if(!data||!data.qs.length||!data.answers||data.answers.length!==data.qs.length){
+    broken("اللينك ده مش فيه إجابات كاملة.");
+    return;
+  }
+  var html='<h1>إجابات على اختبار '+esc(data.name)+'</h1><p class="sub">الإجابة اللي صاحبك اختارها عليها ✓</p>';
+  data.qs.forEach(function(item,i){
+    var pick=parseInt(data.answers.charAt(i),10);
+    html+='<div class="card"><div class="qnum">سؤال '+(i+1)+'</div><div class="qview">'+esc(item.q)+'</div>';
+    item.a.forEach(function(txt,k){
+      html+='<div class="opt'+(k===pick?" pick":"")+'">'+esc(txt)+'</div>';
+    });
+    html+='</div>';
+  });
+  html+='<a class="btn ghost" href="build.html" style="text-decoration:none;text-align:center">اعمل اختبارك انت كمان</a>';
+  app.innerHTML=html;
+  window.scrollTo(0,0);
+})();
+</script>
+</body>
+</html>
